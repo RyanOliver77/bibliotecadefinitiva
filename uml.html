@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramas UML - BiblioSys</title>
+    <link rel="stylesheet" href="uml-style.css">
+</head>
+<body>
+    <div class="uml-container">
+        <aside class="uml-sidebar">
+            <h2>📐 BiblioSys</h2>
+            <p>Diagramas UML</p>
+            <nav>
+                <a href="#usecase" class="active">1. Caso de Uso</a>
+                <a href="#class">2. Classes</a>
+                <a href="#sequence">3. Sequência</a>
+                <a href="#activity">4. Atividades</a>
+                <a href="#state">5. Estados</a>
+                <a href="#component">6. Componentes</a>
+                <a href="#deployment">7. Implantação</a>
+                <a href="#data">8. Modelo de Dados</a>
+            </nav>
+            <a href="index.html" class="btn-back">← Voltar ao Sistema</a>
+        </aside>
+
+        <main class="uml-content">
+            <h1>📐 Diagramas UML - BiblioSys</h1>
+            <p class="subtitle">Documentação visual do sistema de gerenciamento de biblioteca</p>
+
+            <!-- 1. Use Case -->
+            <section id="usecase">
+                <h2>1. Diagrama de Caso de Uso</h2>
+                <p>Representa as interações entre os atores (usuários do sistema) e as funcionalidades disponíveis.</p>
+
+                <div class="uml-diagram usecase-diagram">
+                    <div class="system-boundary">
+                        <h3>📚 Sistema de Biblioteca (BiblioSys)</h3>
+
+                        <div class="actors-area">
+                            <!-- Ator Bibliotecário -->
+                            <div class="actor">
+                                <div class="actor-icon">👤</div>
+                                <span>Bibliotecário</span>
+                            </div>
+
+                            <!-- Casos de Uso - Biblioteca -->
+                            <div class="usecase-list">
+                                <div class="usecase" data-id="uc1">📖 Gerenciar Livros</div>
+                                <div class="usecase" data-id="uc2">👥 Gerenciar Usuários</div>
+                                <div class="usecase" data-id="uc3">🔄 Registrar Empréstimo</div>
+                                <div class="usecase" data-id="uc4">📥 Registrar Devolução</div>
+                                <div class="usecase" data-id="uc5">📋 Gerenciar Reservas</div>
+                                <div class="usecase" data-id="uc6">💰 Gerenciar Multas</div>
+                                <div class="usecase" data-id="uc7">📊 Visualizar Dashboard</div>
+                                <div class="usecase" data-id="uc8">🔍 Buscar e Filtrar</div>
+                            </div>
+
+                            <!-- Ator Usuário da Biblioteca -->
+                            <div class="actor">
+                                <div class="actor-icon">👤</div>
+                                <span>Usuário da Biblioteca</span>
+                            </div>
+                        </div>
+
+                        <div class="associations">
+                            <div class="assoc-row">
+                                <div class="assoc-line">
+                                    <span class="from">Bibliotecário</span>
+                                    <span class="line">━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+                                    <span class="to">Todos os casos de uso</span>
+                                </div>
+                            </div>
+                            <div class="assoc-row">
+                                <div class="assoc-line">
+                                    <span class="from">Usuário</span>
+                                    <span class="line">━━━━━━━━━━━━━━━</span>
+                                    <span class="to">Buscar · Visualizar Dashboard</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="uml-legend">
+                    <h4>Legenda:</h4>
+                    <div class="legend-items">
+                        <span class="legend-item">👤 Ator (pessoa ou sistema externo)</span>
+                        <span class="legend-item">⬮ Caso de Uso (funcionalidade)</span>
+                        <span class="legend-item">━━ Associação (interação)</span>
+                        <span class="legend-item">▭ Sistema (fronteira)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Class Diagram -->
+            <section id="class">
+                <h2>2. Diagrama de Classes</h2>
+                <p>Representa a estrutura das classes do sistema, seus atributos, métodos e relacionamentos.</p>
+
+                <div class="uml-diagram class-diagram">
+                    <div class="class-grid">
+                        <!-- Book -->
+                        <div class="uml-class">
+                            <div class="class-header book-header">📖 Book</div>
+                            <div class="class-body">
+                                <div class="class-attrs">
+                                    <p><span class="visibility">+</span> id: number</p>
+                                    <p><span class="visibility">+</span> title: string</p>
+                                    <p><span class="visibility">+</span> author: string</p>
+                                    <p><span class="visibility">+</span> isbn: string</p>
+                                    <p><span class="visibility">+</span> year: number</p>
+                                    <p><span class="visibility">+</span> category: string</p>
+                                    <p><span class="visibility">+</span> copies: number</p>
+                                    <p><span class="visibility">+</span> available: number</p>
+                                    <p><span class="visibility">+</span> createdAt: Date</p>
+                                </div>
+                                <div class="class-divider"></div>
+                                <div class="class-methods">
+                                    <p><span class="visibility">+</span> getAll(): Book[]</p>
+                                    <p><span class="visibility">+</span> getById(id): Book</p>
+                                    <p><span class="visibility">+</span> create(data): Result</p>
+                                    <p><span class="visibility">+</span> update(id, data): Result</p>
+                                    <p><span class="visibility">+</span> delete(id): Result</p>
+                                    <p><span class="visibility">+</span> search(query, cat): Book[]</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User -->
+                        <div class="uml-class">
+                            <div class="class-header user-header">👤 User</div>
+                            <div class="class-body">
+                                <div class="class-attrs">
+                                    <p><span class="visibility">+</span> id: number</p>
+                                    <p><span class="visibility">+</span> name: string</p>
+                                    <p><span class="visibility">+</span> email: string</p>
+                                    <p><span class="visibility">+</span> phone: string</p>
+                                    <p><span class="visibility">+</span> cpf: string</p>
+                                    <p><span class="visibility">+</span> type: string</p>
+                                    <p><span class="visibility">+</span> createdAt: Date</p>
+                                </div>
+                                <div class="class-divider"></div>
+                                <div class="class-methods">
+                                    <p><span class="visibility">+</span> getAll(): User[]</p>
+                                    <p><span class="visibility">+</span> getById(id): User</p>
+                                    <p><span class="visibility">+</span> create(data): Result</p>
+                                    <p><span class="visibility">+</span> update(id, data): Result</p>
+                                    <p><span class="visibility">+</span> delete(id): Result</p>
+                                    <p><span class="visibility">+</span> validateCPF(cpf): bool</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loan -->
+                        <div class="uml-class">
+                            <div class="class-header loan-header">🔄 Loan</div>
+                            <div class="class-body">
+                                <div class="class-attrs">
+                                    <p><span class="visibility">+</span> id: number</p>
+                                    <p><span class="visibility">+</span> userId: number</p>
+                                    <p><span class="visibility">+</span> bookId: number</p>
+                                    <p><span class="visibility">+</span> loanDate: Date</p>
+                                    <p><span class="visibility">+</span> expectedReturn: Date</p>
+                                    <p><span class="visibility">+</span> returnDate: Date?</p>
+                                    <p><span class="visibility">+</span> status: string</p>
+                                </div>
+                                <div class="class-divider"></div>
+                                <div class="class-methods">
+                                    <p><span class="visibility">+</span> getAll(): Loan[]</p>
+                                    <p><span class="visibility">+</span> create(data): Result</p>
+                                    <p><span class="visibility">+</span> returnBook(id): Result</p>
+                                    <p><span class="visibility">+</span> checkLateLoans(): void</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reservation -->
+                        <div class="uml-class">
+                            <div class="class-header res-header">📋 Reservation</div>
+                            <div class="class-body">
+                                <div class="class-attrs">
+                                    <p><span class="visibility">+</span> id: number</p>
+                                    <p><span class="visibility">+</span> userId: number</p>
+                                    <p><span class="visibility">+</span> bookId: number</p>
+                                    <p><span class="visibility">+</span> reservationDate: Date</p>
+                                    <p><span class="visibility">+</span> status: string</p>
+                                </div>
+                                <div class="class-divider"></div>
+                                <div class="class-methods">
+                                    <p><span class="visibility">+</span> getAll(): Res[]</p>
+                                    <p><span class="visibility">+</span> create(data): Result</p>
+                                    <p><span class="visibility">+</span> cancel(id): Result</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fine -->
+                        <div class="uml-class">
+                            <div class="class-header fine-header">💰 Fine</div>
+                            <div class="class-body">
+                                <div class="class-attrs">
+                                    <p><span class="visibility">+</span> id: number</p>
+                                    <p><span class="visibility">+</span> loanId: number</p>
+                                    <p><span class="visibility">+</span> userId: number</p>
+                                    <p><span class="visibility">+</span> bookId: number</p>
+                                    <p><span class="visibility">+</span> daysLate: number</p>
+                                    <p><span class="visibility">+</span> amount: number</p>
+                                    <p><span class="visibility">+</span> status: string</p>
+                                    <p><span class="visibility">+</span> paidAt: Date?</p>
+                                </div>
+                                <div class="class-divider"></div>
+                                <div class="class-methods">
+                                    <p><span class="visibility">+</span> getAll(): Fine[]</p>
+                                    <p><span class="visibility">+</span> createFromLoan(l): void</p>
+                                    <p><span class="visibility">+</span> generateFines(): number</p>
+                                    <p><span class="visibility">+</span> pay(id): Result</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Storage -->
+                        <div class="uml-class">
+                            <div class="class-header storage-header">💾 Storage</div>
+                            <div class="class-body">
+                                <div class="class-attrs">
+                                    <p><span class="visibility">-</span> prefix: string</p>
+                                </div>
+                                <div class="class-divider"></div>
+                                <div class="class-methods">
+                                    <p><span class="visibility">+</span> get(key): any</p>
+                                    <p><span class="visibility">+</span> set(key, data): void</p>
+                                    <p><span class="visibility">+</span> generateId(key): number</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Relacionamentos -->
+                    <div class="relationships">
+                        <h3>Relacionamentos:</h3>
+                        <div class="rel-grid">
+                            <div class="rel-item">
+                                <span class="rel-from">Loan</span>
+                                <span class="rel-arrow">──◆──</span>
+                                <span class="rel-to">Book</span>
+                                <span class="rel-label">[1] Empréstimo referencia [1] Livro</span>
+                            </div>
+                            <div class="rel-item">
+                                <span class="rel-from">Loan</span>
+                                <span class="rel-arrow">──◆──</span>
+                                <span class="rel-to">User</span>
+                                <span class="rel-label">[1] Empréstimo pertence a [1] Usuário</span>
+                            </div>
+                            <div class="rel-item">
+                                <span class="rel-from">Fine</span>
+                                <span class="rel-arrow">──◆──</span>
+                                <span class="rel-to">Loan</span>
+                                <span class="rel-label">[1] Multa originada de [1] Empréstimo</span>
+                            </div>
+                            <div class="rel-item">
+                                <span class="rel-from">Reservation</span>
+                                <span class="rel-arrow">──◆──</span>
+                                <span class="rel-to">Book</span>
+                                <span class="rel-label">[1] Reserva referencia [1] Livro</span>
+                            </div>
+                            <div class="rel-item">
+                                <span class="rel-from">Reservation</span>
+                                <span class="rel-arrow">──◆──</span>
+                                <span class="rel-to">User</span>
+                                <span class="rel-label">[1] Reserva pertence a [1] Usuário</span>
+                            </div>
+                            <div class="rel-item">
+                                <span class="rel-from">*Service</span>
+                                <span class="rel-arrow">──►</span>
+                                <span class="rel-to">Storage</span>
+                                <span class="rel-label">Todos os serviços dependem de Storage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Sequence Diagram -->
+            <section id="sequence">
+                <h2>3. Diagrama de Sequência - Registrar Empréstimo</h2>
+                <p>Mostra a interação entre os componentes durante o processo de registro de um empréstimo.</p>
+
+                <div class="uml-diagram sequence-diagram">
+                    <div class="seq-lifelines">
+                        <div class="lifeline">
+                            <div class="lifeline-header actor-lh">👤 Usuário</div>
+                            <div class="lifeline-body"></div>
+                        </div>
+                        <div class="lifeline">
+                            <div class="lifeline-header ui-lh">🖥️ UI</div>
+                            <div class="lifeline-body"></div>
+                        </div>
+                        <div class="lifeline">
+                            <div class="lifeline-header ctrl-lh">🎛️ LoanApp</div>
+                            <div class="lifeline-body"></div>
+                        </div>
+                        <div class="lifeline">
+                            <div class="lifeline-header biz-lh">⚙️ LoanService</div>
+                            <div class="lifeline-body"></div>
+                        </div>
+                        <div class="lifeline">
+                            <div class="lifeline-header data-lh">💾 Storage</div>
+                            <div class="lifeline-body"></div>
+                        </div>
+                        <div class="lifeline">
+                            <div class="lifeline-header biz2-lh">💰 FineService</div>
+                            <div class="lifeline-body"></div>
+                        </div>
+                    </div>
+
+                    <div class="seq-messages">
+                        <div class="seq-msg">
+                            <span class="seq-line line-1">1. Clica "Novo Empréstimo"</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-2">2. openModal()</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-3">3. Seleciona usuário e livro</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-4">4. save()</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-5">5. create(data)</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-6">6. get('users')</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-7">7. get('books')</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-8">8. Valida regras</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-9">9. set('loans', data)</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-10">10. set('books', updated)</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-11">11. checkLateLoans()</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-12">12. createFromLoan()</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-13">13. showToast(success)</span>
+                        </div>
+                        <div class="seq-msg">
+                            <span class="seq-line line-14">14. renderTable()</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Activity Diagram -->
+            <section id="activity">
+                <h2>4. Diagrama de Atividades - Fluxo de Empréstimo</h2>
+                <p>Fluxo de atividades desde a solicitação até a devolução do livro.</p>
+
+                <div class="uml-diagram activity-diagram">
+                    <div class="activity-flow">
+                        <div class="activity-node start">⬤ Início</div>
+                        <div class="activity-arrow">↓</div>
+
+                        <div class="activity-node action">Usuário solicita empréstimo</div>
+                        <div class="activity-arrow">↓</div>
+
+                        <div class="activity-node action">Sistema verifica se livro está disponível</div>
+                        <div class="activity-arrow">↓</div>
+
+                        <div class="activity-node decision">
+                            <span class="decision-label">Livro disponível?</span>
+                        </div>
+
+                        <div class="activity-branches">
+                            <div class="branch-no">
+                                <div class="activity-arrow">↓ Não</div>
+                                <div class="activity-node action-red">Exibir mensagem "Livro indisponível"</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node action">Sugerir reserva</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node end">⬤ Fim</div>
+                            </div>
+                            <div class="branch-yes">
+                                <div class="activity-arrow">↓ Sim</div>
+                                <div class="activity-node decision">
+                                    <span class="decision-label">Usuário tem multa?</span>
+                                </div>
+                                <div class="activity-arrow branch-no-arrow">↓ Não</div>
+                                <div class="activity-node action">Registrar empréstimo (14 dias)</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node action">Atualizar disponibilidade (-1)</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node action">Exibir confirmação</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node wait">⏳ Aguardar prazo (14 dias)</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node decision">
+                                    <span class="decision-label">Devolvido no prazo?</span>
+                                </div>
+                                <div class="activity-arrow branch-yes-arrow">↓ Sim</div>
+                                <div class="activity-node action">Registrar devolução</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node action">Atualizar disponibilidade (+1)</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node end">⬤ Fim</div>
+
+                                <div class="activity-arrow branch-no-arrow2">↓ Não (atrasado)</div>
+                                <div class="activity-node action-red">Gerar multa (R$ 2,00/dia)</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node action">Registrar devolução como "Atrasado"</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node action">Notificar usuário</div>
+                                <div class="activity-arrow">↓</div>
+                                <div class="activity-node end">⬤ Fim</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. State Diagram -->
+            <section id="state">
+                <h2>5. Diagrama de Estados - Empréstimo</h2>
+                <p>Estados possíveis de um empréstimo ao longo do seu ciclo de vida.</p>
+
+                <div class="uml-diagram state-diagram">
+                    <div class="state-flow">
+                        <div class="state-node start-state">⬤ Início</div>
+                        <div class="state-arrow">↓</div>
+
+                        <div class="state-node state-active">
+                            <h3>🟢 Ativo</h3>
+                            <p>Empréstimo registrado<br>Prazo: 14 dias</p>
+                        </div>
+
+                        <div class="state-branches">
+                            <div class="state-branch">
+                                <div class="state-arrow">↓ [Devolvido no prazo]</div>
+                                <div class="state-node state-returned">
+                                    <h3>🔵 Devolvido</h3>
+                                    <p>Devolução registrada<br>Sem multa</p>
+                                </div>
+                                <div class="state-arrow">↓</div>
+                                <div class="state-node end-state">⬤ Fim</div>
+                            </div>
+
+                            <div class="state-branch">
+                                <div class="state-arrow">↓ [Prazo excedido]</div>
+                                <div class="state-node state-late">
+                                    <h3>🔴 Atrasado</h3>
+                                    <p>Multa gerada<br>R$ 2,00/dia</p>
+                                </div>
+                                <div class="state-arrow">↓ [Devolução]</div>
+                                <div class="state-node state-returned-late">
+                                    <h3>🟠 Devolvido (Atrasado)</h3>
+                                    <p>Devolução com multa<br>Notificação enviada</p>
+                                </div>
+                                <div class="state-arrow">↓ [Multa paga]</div>
+                                <div class="state-node state-fine-paid">
+                                    <h3>✅ Multa Paga</h3>
+                                    <p>Status: Pago<br>Registro mantido</p>
+                                </div>
+                                <div class="state-arrow">↓</div>
+                                <div class="state-node end-state">⬤ Fim</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Component Diagram -->
+            <section id="component">
+                <h2>6. Diagrama de Componentes</h2>
+                <p>Organização dos componentes do sistema e suas dependências.</p>
+
+                <div class="uml-diagram component-diagram">
+                    <div class="component-grid">
+                        <div class="component">
+                            <div class="component-icon">🖥️</div>
+                            <h3>Interface (UI)</h3>
+                            <code>index.html</code>
+                            <code>style.css</code>
+                            <p>Formulários, tabelas, modais, dashboard</p>
+                        </div>
+
+                        <div class="component">
+                            <div class="component-icon">🎛️</div>
+                            <h3>Controladores</h3>
+                            <code>app.js</code>
+                            <p>BookApp, UserApp, LoanApp,<br>ReservationApp, FineApp</p>
+                        </div>
+
+                        <div class="component">
+                            <div class="component-icon">⚙️</div>
+                            <h3>Serviços (Business)</h3>
+                            <code>app.js</code>
+                            <p>BookService, UserService,<br>LoanService, ReservationService,<br>FineService</p>
+                        </div>
+
+                        <div class="component">
+                            <div class="component-icon">💾</div>
+                            <h3>Camada de Dados</h3>
+                            <code>Storage class</code>
+                            <p>LocalStorage API<br>CRUD operations</p>
+                        </div>
+
+                        <div class="component">
+                            <div class="component-icon">📄</div>
+                            <h3>Documentação</h3>
+                            <code>documentation.html</code>
+                            <code>doc-style.css</code>
+                            <code>uml.html</code>
+                            <code>uml-style.css</code>
+                        </div>
+                    </div>
+
+                    <div class="component-connections">
+                        <div class="conn-row">
+                            <span class="conn-from">🖥️ UI</span>
+                            <span class="conn-line">━━━━━━━━━►</span>
+                            <span class="conn-to">🎛️ Controladores</span>
+                            <span class="conn-desc">(event listeners)</span>
+                        </div>
+                        <div class="conn-row">
+                            <span class="conn-from">🎛️ Controladores</span>
+                            <span class="conn-line">━━━━━━━━━►</span>
+                            <span class="conn-to">⚙️ Serviços</span>
+                            <span class="conn-desc">(chamadas de métodos)</span>
+                        </div>
+                        <div class="conn-row">
+                            <span class="conn-from">⚙️ Serviços</span>
+                            <span class="conn-line">━━━━━━━━━►</span>
+                            <span class="conn-to">💾 Dados</span>
+                            <span class="conn-desc">(Storage.get/set)</span>
+                        </div>
+                        <div class="conn-row">
+                            <span class="conn-from">⚙️ Serviços</span>
+                            <span class="conn-line">━━━━━━━━━►</span>
+                            <span class="conn-to">🎛️ Controladores</span>
+                            <span class="conn-desc">(resultados/retorno)</span>
+                        </div>
+                        <div class="conn-row">
+                            <span class="conn-from">🎛️ Controladores</span>
+                            <span class="conn-line">━━━━━━━━━►</span>
+                            <span class="conn-to">🖥️ UI</span>
+                            <span class="conn-desc">(renderTable, showToast)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Deployment Diagram -->
+            <section id="deployment">
+                <h2>7. Diagrama de Implantação</h2>
+                <p>Arquitetura de deploy e ambiente de execução do sistema.</p>
+
+                <div class="uml-diagram deployment-diagram">
+                    <div class="deploy-nodes">
+                        <div class="deploy-node browser">
+                            <div class="node-icon">🌐</div>
+                            <h3>Navegador do Usuário</h3>
+                            <div class="node-artifacts">
+                                <code>📄 index.html</code>
+                                <code>🎨 style.css</code>
+                                <code>⚡ app.js</code>
+                                <code>📄 documentation.html</code>
+                                <code>📐 uml.html</code>
+                            </div>
+                            <p class="node-env">Chrome, Firefox, Edge, Safari</p>
+                        </div>
+
+                        <div class="deploy-arrow">
+                            <span>HTTP / HTTPS</span>
+                        </div>
+
+                        <div class="deploy-node hosting">
+                            <div class="node-icon">☁️</div>
+                            <h3>Hospedagem (GitHub Pages / Netlify)</h3>
+                            <div class="node-artifacts">
+                                <code>📂 Arquivos estáticos</code>
+                                <code>📂 Assets (imagens, etc.)</code>
+                            </div>
+                            <p class="node-env">CDN Global • HTTPS • HTTPS</p>
+                        </div>
+
+                        <div class="deploy-arrow">
+                            <span>API LocalStorage</span>
+                        </div>
+
+                        <div class="deploy-node storage">
+                            <div class="node-icon">💾</div>
+                            <h3>Armazenamento Local</h3>
+                            <div class="node-artifacts">
+                                <code>📦 bibliosys_books</code>
+                                <code>📦 bibliosys_users</code>
+                                <code>📦 bibliosys_loans</code>
+                                <code>📦 bibliosys_reservations</code>
+                                <code>📦 bibliosys_fines</code>
+                                <code>📦 bibliosys_activity</code>
+                            </div>
+                            <p class="node-env">LocalStorage (Browser)</p>
+                        </div>
+                    </div>
+
+                    <div class="deploy-dev">
+                        <h3>Ambiente de Desenvolvimento:</h3>
+                        <div class="dev-items">
+                            <span class="dev-badge">💻 VS Code</span>
+                            <span class="dev-badge">🔀 Git</span>
+                            <span class="dev-badge">🐙 GitHub</span>
+                            <span class="dev-badge">🤖 IA Multiagente</span>
+                            <span class="dev-badge">🧪 Chrome DevTools</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Data Model -->
+            <section id="data">
+                <h2>8. Modelo de Dados (ER)</h2>
+                <p>Representação das entidades e seus atributos no sistema.</p>
+
+                <div class="uml-diagram data-diagram">
+                    <div class="er-grid">
+                        <div class="er-entity">
+                            <h3>📖 Book</h3>
+                            <table>
+                                <tr><th>Coluna</th><th>Tipo</th><th>Restrição</th></tr>
+                                <tr><td>id</td><td>INTEGER</td><td>PK, AUTO</td></tr>
+                                <tr><td>title</td><td>VARCHAR(200)</td><td>NOT NULL</td></tr>
+                                <tr><td>author</td><td>VARCHAR(150)</td><td>NOT NULL</td></tr>
+                                <tr><td>isbn</td><td>VARCHAR(20)</td><td>UNIQUE, NOT NULL</td></tr>
+                                <tr><td>year</td><td>INTEGER</td><td>NOT NULL</td></tr>
+                                <tr><td>category</td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+                                <tr><td>copies</td><td>INTEGER</td><td>NOT NULL</td></tr>
+                                <tr><td>available</td><td>INTEGER</td><td>NOT NULL</td></tr>
+                                <tr><td>createdAt</td><td>DATETIME</td><td>DEFAULT NOW</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="er-entity">
+                            <h3>👤 User</h3>
+                            <table>
+                                <tr><th>Coluna</th><th>Tipo</th><th>Restrição</th></tr>
+                                <tr><td>id</td><td>INTEGER</td><td>PK, AUTO</td></tr>
+                                <tr><td>name</td><td>VARCHAR(150)</td><td>NOT NULL</td></tr>
+                                <tr><td>email</td><td>VARCHAR(150)</td><td>UNIQUE, NOT NULL</td></tr>
+                                <tr><td>phone</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+                                <tr><td>cpf</td><td>VARCHAR(14)</td><td>UNIQUE, NOT NULL</td></tr>
+                                <tr><td>type</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+                                <tr><td>createdAt</td><td>DATETIME</td><td>DEFAULT NOW</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="er-entity">
+                            <h3>🔄 Loan</h3>
+                            <table>
+                                <tr><th>Coluna</th><th>Tipo</th><th>Restrição</th></tr>
+                                <tr><td>id</td><td>INTEGER</td><td>PK, AUTO</td></tr>
+                                <tr><td>userId</td><td>INTEGER</td><td>FK → User</td></tr>
+                                <tr><td>bookId</td><td>INTEGER</td><td>FK → Book</td></tr>
+                                <tr><td>loanDate</td><td>DATE</td><td>NOT NULL</td></tr>
+                                <tr><td>expectedReturn</td><td>DATE</td><td>NOT NULL</td></tr>
+                                <tr><td>returnDate</td><td>DATE</td><td>NULL</td></tr>
+                                <tr><td>status</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="er-entity">
+                            <h3>📋 Reservation</h3>
+                            <table>
+                                <tr><th>Coluna</th><th>Tipo</th><th>Restrição</th></tr>
+                                <tr><td>id</td><td>INTEGER</td><td>PK, AUTO</td></tr>
+                                <tr><td>userId</td><td>INTEGER</td><td>FK → User</td></tr>
+                                <tr><td>bookId</td><td>INTEGER</td><td>FK → Book</td></tr>
+                                <tr><td>reservationDate</td><td>DATE</td><td>NOT NULL</td></tr>
+                                <tr><td>status</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="er-entity">
+                            <h3>💰 Fine</h3>
+                            <table>
+                                <tr><th>Coluna</th><th>Tipo</th><th>Restrição</th></tr>
+                                <tr><td>id</td><td>INTEGER</td><td>PK, AUTO</td></tr>
+                                <tr><td>loanId</td><td>INTEGER</td><td>FK → Loan</td></tr>
+                                <tr><td>userId</td><td>INTEGER</td><td>FK → User</td></tr>
+                                <tr><td>bookId</td><td>INTEGER</td><td>FK → Book</td></tr>
+                                <tr><td>daysLate</td><td>INTEGER</td><td>NOT NULL</td></tr>
+                                <tr><td>amount</td><td>DECIMAL(10,2)</td><td>NOT NULL</td></tr>
+                                <tr><td>status</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr>
+                                <tr><td>paidAt</td><td>DATE</td><td>NULL</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="er-relationships">
+                        <h3>Relacionamentos ER:</h3>
+                        <div class="er-rel">
+                            <span class="er-from">Book (1)</span>
+                            <span class="er-line">━━━┫</span>
+                            <span class="er-to">Loan (N)</span>
+                            <span class="er-label">Um livro pode ter N empréstimos</span>
+                        </div>
+                        <div class="er-rel">
+                            <span class="er-from">User (1)</span>
+                            <span class="er-line">━━━┫</span>
+                            <span class="er-to">Loan (N)</span>
+                            <span class="er-label">Um usuário pode ter N empréstimos</span>
+                        </div>
+                        <div class="er-rel">
+                            <span class="er-from">Loan (1)</span>
+                            <span class="er-line">━━━┫</span>
+                            <span class="er-to">Fine (0..1)</span>
+                            <span class="er-label">Um empréstimo pode gerar 0 ou 1 multa</span>
+                        </div>
+                        <div class="er-rel">
+                            <span class="er-from">Book (1)</span>
+                            <span class="er-line">━━━┫</span>
+                            <span class="er-to">Reservation (N)</span>
+                            <span class="er-label">Um livro pode ter N reservas</span>
+                        </div>
+                        <div class="er-rel">
+                            <span class="er-from">User (1)</span>
+                            <span class="er-line">━━━┫</span>
+                            <span class="er-to">Reservation (N)</span>
+                            <span class="er-label">Um usuário pode ter N reservas</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="uml-footer">
+                <p>BiblioSys - Diagramas UML © 2026 | Projeto Acadêmico</p>
+                <a href="index.html">← Voltar ao Sistema</a>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

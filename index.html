@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 BiblioSys</h2>
+                <p>Sistema de Biblioteca</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-section="books">
+                    <span class="icon">📖</span> Livros
+                </button>
+                <button class="nav-btn" data-section="users">
+                    <span class="icon">👥</span> Usuários
+                </button>
+                <button class="nav-btn" data-section="loans">
+                    <span class="icon">🔄</span> Empréstimos
+                </button>
+                <button class="nav-btn" data-section="reservations">
+                    <span class="icon">📋</span> Reservas
+                </button>
+                <button class="nav-btn" data-section="fines">
+                    <span class="icon">💰</span> Multas
+                </button>
+                <div class="sidebar-divider"></div>
+                <button class="nav-btn doc-btn" onclick="window.open('documentation.html','_blank')">
+                    <span class="icon">📄</span> Doc. Teórica
+                </button>
+                <button class="nav-btn doc-btn" onclick="window.open('uml.html','_blank')">
+                    <span class="icon">📐</span> Diagramas UML
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Versão 1.0.0</p>
+                <p>© 2026 BiblioSys</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="top-bar-right">
+                    <span class="badge" id="badgeTotal">Total: 0</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard -->
+                <section id="section-dashboard" class="section active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📖</div>
+                            <div class="stat-info">
+                                <h3>Livros</h3>
+                                <p id="statBooks">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>Usuários</h3>
+                                <p id="statUsers">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔄</div>
+                            <div class="stat-info">
+                                <h3>Empréstimos Ativos</h3>
+                                <p id="statLoans">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <h3>Reservas</h3>
+                                <p id="statReservations">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3>Multas Pendentes</h3>
+                                <p id="statFines">R$ 0,00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-info">
+                                <h3>Em Atraso</h3>
+                                <p id="statLate">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-charts">
+                        <div class="chart-card">
+                            <h3>Livros por Categoria</h3>
+                            <div id="categoryChart" class="bar-chart"></div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Últimas Atividades</h3>
+                            <ul id="activityLog" class="activity-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Books Section -->
+                <section id="section-books" class="section">
+                    <div class="section-header">
+                        <h2>Gestão de Livros</h2>
+                        <button class="btn btn-primary" onclick="BookApp.openModal()">+ Novo Livro</button>
+                    </div>
+                    <div class="filters">
+                        <input type="text" id="searchBooks" placeholder="Buscar por título, autor ou ISBN..." class="search-input">
+                        <select id="filterCategory" class="filter-select">
+                            <option value="">Todas categorias</option>
+                            <option value="Ficção">Ficção</option>
+                            <option value="Não-Ficção">Não-Ficção</option>
+                            <option value="Ciência">Ciência</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="História">História</option>
+                            <option value="Filosofia">Filosofia</option>
+                            <option value="Literatura">Literatura</option>
+                            <option value="Educação">Educação</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table id="booksTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Título</th>
+                                    <th>Autor</th>
+                                    <th>ISBN</th>
+                                    <th>Ano</th>
+                                    <th>Categoria</th>
+                                    <th>Cópias</th>
+                                    <th>Disponíveis</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="section-users" class="section">
+                    <div class="section-header">
+                        <h2>Gestão de Usuários</h2>
+                        <button class="btn btn-primary" onclick="UserApp.openModal()">+ Novo Usuário</button>
+                    </div>
+                    <div class="filters">
+                        <input type="text" id="searchUsers" placeholder="Buscar por nome, email ou CPF..." class="search-input">
+                        <select id="filterType" class="filter-select">
+                            <option value="">Todos os tipos</option>
+                            <option value="Estudante">Estudante</option>
+                            <option value="Professor">Professor</option>
+                            <option value="Funcionário">Funcionário</option>
+                            <option value="Externo">Externo</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Telefone</th>
+                                    <th>CPF</th>
+                                    <th>Tipo</th>
+                                    <th>Data Cadastro</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Loans Section -->
+                <section id="section-loans" class="section">
+                    <div class="section-header">
+                        <h2>Gestão de Empréstimos</h2>
+                        <button class="btn btn-primary" onclick="LoanApp.openModal()">+ Novo Empréstimo</button>
+                    </div>
+                    <div class="filters">
+                        <input type="text" id="searchLoans" placeholder="Buscar..." class="search-input">
+                        <select id="filterLoanStatus" class="filter-select">
+                            <option value="">Todos os status</option>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Devolvido">Devolvido</option>
+                            <option value="Atrasado">Atrasado</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table id="loansTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuário</th>
+                                    <th>Livro</th>
+                                    <th>Data Empréstimo</th>
+                                    <th>Previsão Devolução</th>
+                                    <th>Data Devolução</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reservations Section -->
+                <section id="section-reservations" class="section">
+                    <div class="section-header">
+                        <h2>Gestão de Reservas</h2>
+                        <button class="btn btn-primary" onclick="ReservationApp.openModal()">+ Nova Reserva</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="reservationsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuário</th>
+                                    <th>Livro</th>
+                                    <th>Data Reserva</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Fines Section -->
+                <section id="section-fines" class="section">
+                    <div class="section-header">
+                        <h2>Gestão de Multas</h2>
+                        <button class="btn btn-primary" onclick="FineApp.generateFines()">🔄 Gerar Multas</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="finesTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuário</th>
+                                    <th>Livro</th>
+                                    <th>Dias Atraso</th>
+                                    <th>Valor (R$)</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Genérico -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="mainModal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal</h2>
+                <button class="modal-close" onclick="App.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

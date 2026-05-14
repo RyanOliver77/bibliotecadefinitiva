@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Teórica - BiblioSys</title>
+    <link rel="stylesheet" href="doc-style.css">
+</head>
+<body>
+    <div class="doc-container">
+        <aside class="doc-sidebar">
+            <h2>📚 BiblioSys</h2>
+            <p>Documentação Teórica</p>
+            <nav>
+                <a href="#intro" class="active">1. Introdução</a>
+                <a href="#lifecycle">2. Ciclo de Vida</a>
+                <a href="#methodology">3. Metodologias</a>
+                <a href="#architecture">4. Arquitetura</a>
+                <a href="#oop">5. Paradigmas (POO)</a>
+                <a href="#ethics">6. Ética e LGPD</a>
+                <a href="#engineering">7. Engenharia de Software</a>
+                <a href="#tools">8. Ferramentas</a>
+                <a href="#crud">9. Funcionalidades CRUD</a>
+                <a href="#deployment">10. Deploy</a>
+            </nav>
+            <a href="index.html" class="btn-back">← Voltar ao Sistema</a>
+        </aside>
+
+        <main class="doc-content">
+            <!-- 1. Introdução -->
+            <section id="intro">
+                <h1>📖 Documentação Teórica - BiblioSys</h1>
+                <div class="info-box">
+                    <p><strong>Projeto:</strong> Sistema de Gerenciamento de Biblioteca</p>
+                    <p><strong>Versão:</strong> 1.0.0</p>
+                    <p><strong>Data:</strong> Maio 2026</p>
+                    <p><strong>Tecnologias:</strong> HTML5, CSS3, JavaScript (Vanilla), LocalStorage</p>
+                </div>
+
+                <h2>1.1 Sobre o Projeto</h2>
+                <p>O <strong>BiblioSys</strong> é um sistema completo de gerenciamento de biblioteca desenvolvido como projeto acadêmico para aplicar conceitos fundamentais de desenvolvimento de software, incluindo ciclo de vida, arquitetura, engenharia de software e boas práticas de programação.</p>
+
+                <h2>1.2 Objetivos do Sistema</h2>
+                <ul>
+                    <li>Gerenciar o acervo de livros (CRUD completo)</li>
+                    <li>Cadastrar e gerenciar usuários (estudantes, professores, funcionários)</li>
+                    <li>Controlar empréstimos com prazos e status</li>
+                    <li>Gerenciar reservas de livros</li>
+                    <li>Calcular e gerenciar multas por atraso</li>
+                    <li>Dashboard com indicadores e gráficos</li>
+                </ul>
+            </section>
+
+            <!-- 2. Ciclo de Vida -->
+            <section id="lifecycle">
+                <h1>2. Ciclo de Vida do Software</h1>
+                <p>O ciclo de vida do software (SDLC - Software Development Life Cycle) é o processo estruturado para planejar, criar, testar e implantar um sistema de informação.</p>
+
+                <h2>2.1 Fases Aplicadas no BiblioSys</h2>
+
+                <div class="phase">
+                    <div class="phase-number">1</div>
+                    <div class="phase-content">
+                        <h3>Levantamento de Requisitos</h3>
+                        <p>Nesta fase, identificamos as necessidades do sistema através de entrevistas com stakeholders (bibliotecários, usuários da biblioteca) e análise de sistemas existentes.</p>
+                        <h4>Requisitos Funcionais:</h4>
+                        <ul>
+                            <li>RF01 - O sistema deve permitir cadastrar, editar, listar e excluir livros</li>
+                            <li>RF02 - O sistema deve permitir cadastrar, editar, listar e excluir usuários</li>
+                            <li>RF03 - O sistema deve registrar empréstimos com prazo de 14 dias</li>
+                            <li>RF04 - O sistema deve gerenciar reservas de livros</li>
+                            <li>RF05 - O sistema deve calcular multas de R$ 2,00 por dia de atraso</li>
+                            <li>RF06 - O sistema deve exibir dashboard com estatísticas</li>
+                            <li>RF07 - O sistema deve permitir busca e filtragem de dados</li>
+                        </ul>
+                        <h4>Requisitos Não-Funcionais:</h4>
+                        <ul>
+                            <li>RNF01 - Interface responsiva (mobile-first)</li>
+                            <li>RNF02 - Persistência local via LocalStorage</li>
+                            <li>RNF03 - Tempo de resposta inferior a 2 segundos</li>
+                            <li>RNF04 - Código limpo e documentado</li>
+                            <li>RNF05 - Proteção contra XSS (escape de dados)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">2</div>
+                    <div class="phase-content">
+                        <h3>Análise</h3>
+                        <p>Análise detalhada dos requisitos para definir a estrutura do sistema, modelos de dados e fluxos de processos. Foram criados diagramas de caso de uso e diagramas de classe (ver documentação UML).</p>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">3</div>
+                    <div class="phase-content">
+                        <h3>Projeto (Design)</h3>
+                        <p>Definição da arquitetura em camadas, design da interface, estrutura do banco de dados (LocalStorage) e padrões de código. Inclui prototipação da UI e definição de componentes.</p>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">4</div>
+                    <div class="phase-content">
+                        <h3>Implementação</h3>
+                        <p>Desenvolvimento do código seguindo os princípios de Clean Code, com organização modular em camadas (Dados, Negócio, Controle, Apresentação). Uso de ES6+ classes, arrow functions e métodos estáticos.</p>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">5</div>
+                    <div class="phase-content">
+                        <h3>Testes</h3>
+                        <p>Testes manuais de cada funcionalidade CRUD, validação de regras de negócio (CPF, emails, multas), testes de responsividade em diferentes dispositivos e testes de persistência de dados.</p>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">6</div>
+                    <div class="phase-content">
+                        <h3>Implantação (Deploy)</h3>
+                        <p>Publicação do sistema em plataforma de hospedagem gratuita (GitHub Pages / Netlify / Vercel). Configuração de domínio e verificação de funcionamento em produção.</p>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">7</div>
+                    <div class="phase-content">
+                        <h3>Manutenção</h3>
+                        <p>Monitoramento de bugs, coleta de feedback dos usuários, planejamento de melhorias futuras (ex: integração com API, autenticação, relatórios em PDF).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Metodologias -->
+            <section id="methodology">
+                <h1>3. Metodologias de Desenvolvimento</h1>
+
+                <h2>3.1 Metodologias Tradicionais (Cascata/Waterfall)</h2>
+                <p>O modelo em cascata é sequencial e linear. Cada fase deve ser completamente finalizada antes de iniciar a próxima. As fases são: Requisitos → Análise → Design → Implementação → Testes → Manutenção.</p>
+
+                <div class="comparison-table">
+                    <h3>✅ Vantagens:</h3>
+                    <ul>
+                        <li>Fácil de entender e gerenciar</li>
+                        <li>Documentação completa em cada fase</li>
+                        <li>Ideal para projetos com requisitos bem definidos</li>
+                        <li>Bom para projetos acadêmicos e regulatórios</li>
+                    </ul>
+                    <h3>❌ Desvantagens:</h3>
+                    <ul>
+                        <li>Pouca flexibilidade para mudanças</li>
+                        <li>Feedback tardio do cliente</li>
+                        <li>Risco de entregar produto que não atende necessidades reais</li>
+                        <li>Testes apenas no final do projeto</li>
+                    </ul>
+                </div>
+
+                <h2>3.2 Metodologias Ágeis (Scrum/Kanban)</h2>
+                <p>As metodologias ágeis são iterativas e incrementais. O desenvolvimento é dividido em ciclos curtos (sprints), com entregas frequentes e feedback contínuo do cliente.</p>
+
+                <div class="comparison-table">
+                    <h3>✅ Vantagens:</h3>
+                    <ul>
+                        <li>Entrega incremental de valor</li>
+                        <li>Adaptação rápida a mudanças</li>
+                        <li>Feedback constante do cliente</li>
+                        <li>Maior transparência e colaboração</li>
+                    </ul>
+                    <h3>❌ Desvantagens:</h3>
+                    <ul>
+                        <li>Requer equipe experiente e comprometida</li>
+                        <li>Escopo pode expandir indefinidamente</li>
+                        <li>Menos documentação formal</li>
+                        <li>Difícil prever prazos e custos exatos</li>
+                    </ul>
+                </div>
+
+                <h2>3.3 Escolha para o BiblioSys</h2>
+                <div class="decision-box">
+                    <p><strong>Metodologia Híbrida:</strong> Para este projeto acadêmico, utilizamos uma abordagem híbrida:</p>
+                    <ul>
+                        <li><strong>Fase de requisitos e análise:</strong> Abordagem tradicional com documentação completa</li>
+                        <li><strong>Implementação:</strong> Abordagem ágil com entregas incrementais por módulo (Livros → Usuários → Empréstimos → Reservas → Multas → Dashboard)</li>
+                        <li><strong>Testes:</strong> Testes contínuos a cada módulo implementado</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 4. Arquitetura -->
+            <section id="architecture">
+                <h1>4. Arquitetura de Software</h1>
+
+                <h2>4.1 Arquitetura em Camadas</h2>
+                <p>O BiblioSys utiliza a <strong>Arquitetura em Camadas (Layered Architecture)</strong>, que organiza o sistema em níveis de responsabilidade bem definidos:</p>
+
+                <div class="layer-diagram">
+                    <div class="layer layer-presentation">
+                        <h3>🖥️ Camada de Apresentação (UI)</h3>
+                        <p>HTML, CSS e JavaScript para interface com o usuário</p>
+                        <code>index.html, style.css, manipulação do DOM</code>
+                    </div>
+                    <div class="arrow-down">⬇️</div>
+                    <div class="layer layer-control">
+                        <h3>🎛️ Camada de Controle</h3>
+                        <p>Handlers de eventos, navegação, validação de formulários</p>
+                        <code>BookApp, UserApp, LoanApp, ReservationApp, FineApp</code>
+                    </div>
+                    <div class="arrow-down">⬇️</div>
+                    <div class="layer layer-business">
+                        <h3>⚙️ Camada de Negócio (Regras)</h3>
+                        <p>Regras de negócio, validações, cálculos</p>
+                        <code>BookService, UserService, LoanService, ReservationService, FineService</code>
+                    </div>
+                    <div class="arrow-down">⬇️</div>
+                    <div class="layer layer-data">
+                        <h3>💾 Camada de Dados</h3>
+                        <p>Persistência e acesso a dados</p>
+                        <code>Storage (LocalStorage), CRUD operations</code>
+                    </div>
+                </div>
+
+                <h2>4.2 Princípios Aplicados</h2>
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <h3>🔒 Separação de Responsabilidades</h3>
+                        <p>Cada camada tem uma responsabilidade única. A UI não acessa dados diretamente; passa pela camada de controle → negócio → dados.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>🔄 Baixo Acoplamento</h3>
+                        <p>As camadas se comunicam através de interfaces bem definidas. Alterações em uma camada não afetam diretamente as outras.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>📦 Alta Coesão</h3>
+                        <p>Cada classe/módulo agrupa funcionalidades relacionadas. Ex: BookService contém apenas operações relacionadas a livros.</p>
+                    </div>
+                    <div class="principle-card">
+                        <h3>♻️ Reutilização</h3>
+                        <p>A classe Storage é reutilizada por todos os serviços. O modal e toast são componentes reutilizáveis da UI.</p>
+                    </div>
+                </div>
+
+                <h2>4.3 Padrões de Projeto Utilizados</h2>
+                <ul>
+                    <li><strong>Singleton:</strong> A classe Storage é acessada estaticamente, garantindo uma única instância de acesso aos dados</li>
+                    <li><strong>Service Layer:</strong> Cada entidade (Book, User, Loan...) tem sua própria classe de serviço</li>
+                    <li><strong>MVC (adaptado):</strong> Model (Storage), View (HTML/CSS), Controller (App* classes)</li>
+                    <li><strong>Observer (implícito):</strong> Event listeners atualizam a UI quando dados mudam</li>
+                </ul>
+            </section>
+
+            <!-- 5. Paradigmas -->
+            <section id="oop">
+                <h1>5. Paradigmas de Programação</h1>
+
+                <h2>5.1 Programação Orientada a Objetos (POO)</h2>
+                <p>O BiblioSys utiliza predominantemente o <strong>paradigma Orientado a Objetos</strong>, que organiza o código em classes e objetos com propriedades e métodos.</p>
+
+                <h3>Conceitos de POO aplicados:</h3>
+                <div class="poogrid">
+                    <div class="poo-card">
+                        <h3>📦 Encapsulamento</h3>
+                        <p>Dados e métodos relacionados são agrupados em classes. Ex: <code>BookService</code> encapsula todas as operações de livro.</p>
+                    </div>
+                    <div class="poo-card">
+                        <h3>🏗️ Abstração</h3>
+                        <p>Classes como <code>Storage</code> abstraem a complexidade do LocalStorage, oferecendo métodos simples como <code>get()</code> e <code>set()</code>.</p>
+                    </div>
+                    <div class="poo-card">
+                        <h3>🔧 Métodos Estáticos</h3>
+                        <p>Utilizamos <code>static</code> para métodos de serviço que não precisam de instância, facilitando o acesso direto: <code>BookService.getAll()</code></p>
+                    </div>
+                </div>
+
+                <h2>5.2 Comparação de Paradigmas</h2>
+                <table class="paradigm-table">
+                    <thead>
+                        <tr>
+                            <th>Paradigma</th>
+                            <th>Característica</th>
+                            <th>Quando Usar</th>
+                            <th>Uso no BiblioSys</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>POO</strong></td>
+                            <td>Classes, objetos, herança, polimorfismo</td>
+                            <td>Sistemas complexos com entidades bem definidas</td>
+                            <td>✅ Principal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Funcional</strong></td>
+                            <td>Funções puras, imutabilidade, higher-order</td>
+                            <td>Transformação de dados, pipelines</td>
+                            <td>Parcial (map, filter, reduce)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Procedural</strong></td>
+                            <td>Sequência de instruções, funções</td>
+                            <td>Scripts simples, automação</td>
+                            <td>❌ Não utilizado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 6. Ética e LGPD -->
+            <section id="ethics">
+                <h1>6. Aspectos Éticos e LGPD</h1>
+
+                <h2>6.1 Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018)</h2>
+                <p>A LGPD regulamenta o tratamento de dados pessoais no Brasil. No BiblioSys, aplicamos os seguintes princípios:</p>
+
+                <div class="lgpd-grid">
+                    <div class="lgpd-item">
+                        <h3>🔐 Minimização de Dados</h3>
+                        <p>Coletamos apenas dados necessários: nome, email, telefone, CPF e tipo de usuário. Não coletamos dados sensíveis (raça, religião, saúde, etc.).</p>
+                    </div>
+                    <div class="lgpd-item">
+                        <h3>📋 Finalidade</h3>
+                        <p>Os dados são coletados exclusivamente para o gerenciamento da biblioteca. O usuário é informado sobre a finalidade no momento do cadastro.</p>
+                    </div>
+                    <div class="lgpd-item">
+                        <h3>🛡️ Segurança</h3>
+                        <p>Dados são armazenados localmente (LocalStorage). Em produção, recomenda-se criptografia em trânsito (HTTPS) e em repouso.</p>
+                    </div>
+                    <div class="lgpd-item">
+                        <h3>👁️ Transparência</h3>
+                        <p>O usuário pode visualizar, editar e solicitar a exclusão de seus dados a qualquer momento através do sistema.</p>
+                    </div>
+                    <div class="lgpd-item">
+                        <h3>⏰ Retenção</h3>
+                        <p>Dados são mantidos apenas enquanto necessário para a finalidade do serviço. Registros de empréstimos são mantidos para fins de auditoria.</p>
+                    </div>
+                    <div class="lgpd-item">
+                        <h3>🚫 XSS Protection</h3>
+                        <p>Todos os dados exibidos passam pela função <code>escape()</code> que previne ataques de Cross-Site Scripting (XSS).</p>
+                    </div>
+                </div>
+
+                <h2>6.2 Termos de Uso e Privacidade (Simulado)</h2>
+                <div class="legal-box">
+                    <p><strong>Aviso de Privacidade:</strong> Os dados pessoais coletados por este sistema são utilizados exclusivamente para o gerenciamento de empréstimos e reservas da biblioteca. O usuário tem direito a acessar, corrigir e solicitar a exclusão de seus dados a qualquer momento, conforme previsto na LGPD (Lei nº 13.709/2018).</p>
+                </div>
+            </section>
+
+            <!-- 7. Engenharia de Software -->
+            <section id="engineering">
+                <h1>7. Engenharia de Software</h1>
+
+                <h2>7.1 O que é Engenharia de Software?</h2>
+                <p>Engenharia de Software é a disciplina que aplica princípios de engenharia ao desenvolvimento de software, garantindo qualidade, produtividade e manutenibilidade.</p>
+
+                <h2>7.2 Disciplinas Aplicadas</h2>
+                <div class="eng-grid">
+                    <div class="eng-card">
+                        <h3>📐 Requisitos</h3>
+                        <p>Elicitação, análise, especificação e validação de requisitos funcionais e não-funcionais.</p>
+                    </div>
+                    <div class="eng-card">
+                        <h3>🏗️ Design</h3>
+                        <p>Arquitetura em camadas, design patterns, diagramas UML, prototipação de interface.</p>
+                    </div>
+                    <div class="eng-card">
+                        <h3>💻 Construção</h3>
+                        <p>Codificação com boas práticas: Clean Code, SOLID (adaptado),DRY, KISS, nomeação semântica.</p>
+                    </div>
+                    <div class="eng-card">
+                        <h3>🧪 Testes</h3>
+                        <p>Testes unitários, integração, sistema e aceitação. Validação manual de cada funcionalidade.</p>
+                    </div>
+                    <div class="eng-card">
+                        <h3>🚀 Manutenção</h3>
+                        <p>Corretiva, adaptativa, perfectiva e preventiva. Versionamento com Git.</p>
+                    </div>
+                    <div class="eng-card">
+                        <h3>📊 Gerência de Projeto</h3>
+                        <p>Planejamento, acompanhamento, controle de escopo, tempo e qualidade.</p>
+                    </div>
+                </div>
+
+                <h2>7.3 Clean Code Aplicado</h2>
+                <div class="code-comparison">
+                    <div class="code-bad">
+                        <h3>❌ Código Ruim</h3>
+                        <pre>function a(x){
+  if(x>0){
+    let y=x*2
+    return y
+  }
+}</pre>
+                    </div>
+                    <div class="code-good">
+                        <h3>✅ Código Limpo</h3>
+                        <pre>function calcularDobro(valor) {
+  if (valor <= 0) return null;
+  return valor * 2;
+}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Ferramentas -->
+            <section id="tools">
+                <h1>8. Ferramentas Utilizadas</h1>
+
+                <table class="tools-table">
+                    <thead>
+                        <tr>
+                            <th>Ferramenta</th>
+                            <th>Finalidade</th>
+                            <th>Categoria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>VS Code</td>
+                            <td>Editor de código</td>
+                            <td>IDE</td>
+                        </tr>
+                        <tr>
+                            <td>Git + GitHub</td>
+                            <td>Versionamento e hospedagem</td>
+                            <td>Controle de Versão</td>
+                        </tr>
+                        <tr>
+                            <td>LocalStorage</td>
+                            <td>Persistência de dados</td>
+                            <td>Banco de Dados</td>
+                        </tr>
+                        <tr>
+                            <td>Google Chrome DevTools</td>
+                            <td>Depuração e testes</td>
+                            <td>Debug</td>
+                        </tr>
+                        <tr>
+                            <td>GitHub Pages / Netlify</td>
+                            <td>Hospedagem gratuita</td>
+                            <td>Deploy</td>
+                        </tr>
+                        <tr>
+                            <td>IA Multiagente</td>
+                            <td>Auxílio no desenvolvimento</td>
+                            <td>Inteligência Artificial</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>8.1 Uso de IA Multiagente</h2>
+                <p>Durante o desenvolvimento, utilizamos ferramentas de IA com abordagem multiagente para:</p>
+                <ul>
+                    <li><strong>Agente de Código:</strong> Geração e refatoração de código JavaScript</li>
+                    <li><strong>Agente de Arquitetura:</strong> Sugestão de padrões e estrutura de camadas</li>
+                    <li><strong>Agente de Testes:</strong> Identificação de casos de teste e edge cases</li>
+                    <li><strong>Agente de Documentação:</strong> Geração de documentação técnica e teórica</li>
+                    <li><strong>Agente de UI/UX:</strong> Sugestões de design e acessibilidade</li>
+                </ul>
+            </section>
+
+            <!-- 9. CRUD -->
+            <section id="crud">
+                <h1>9. Funcionalidades CRUD</h1>
+
+                <h2>9.1 Módulos do Sistema</h2>
+                <div class="crud-grid">
+                    <div class="crud-card">
+                        <h3>📖 Livros</h3>
+                        <ul>
+                            <li><strong>Create:</strong> Cadastro com título, autor, ISBN, ano, categoria e cópias</li>
+                            <li><strong>Read:</strong> Listagem com busca e filtro por categoria</li>
+                            <li><strong>Update:</strong> Edição de todos os campos</li>
+                            <li><strong>Delete:</strong> Exclusão com validação de empréstimos ativos</li>
+                        </ul>
+                    </div>
+                    <div class="crud-card">
+                        <h3>👥 Usuários</h3>
+                        <ul>
+                            <li><strong>Create:</strong> Cadastro com nome, email, telefone, CPF e tipo</li>
+                            <li><strong>Read:</strong> Listagem com busca e filtro por tipo</li>
+                            <li><strong>Update:</strong> Edição de todos os campos</li>
+                            <li><strong>Delete:</strong> Exclusão com validação de empréstimos ativos</li>
+                        </ul>
+                    </div>
+                    <div class="crud-card">
+                        <h3>🔄 Empréstimos</h3>
+                        <ul>
+                            <li><strong>Create:</strong> Registro com vínculo usuário-livro e prazo de 14 dias</li>
+                            <li><strong>Read:</strong> Listagem com filtro por status</li>
+                            <li><strong>Update:</strong> Devolução com atualização de status</li>
+                            <li><strong>Delete:</strong> N/A (empréstimos são registrados permanentemente)</li>
+                        </ul>
+                    </div>
+                    <div class="crud-card">
+                        <h3>📋 Reservas</h3>
+                        <ul>
+                            <li><strong>Create:</strong> Reserva de livro por usuário</li>
+                            <li><strong>Read:</strong> Listagem de todas as reservas</li>
+                            <li><strong>Update:</strong> Cancelamento de reserva</li>
+                            <li><strong>Delete:</strong> N/A (reservas são canceladas, não excluídas)</li>
+                        </ul>
+                    </div>
+                    <div class="crud-card">
+                        <h3>💰 Multas</h3>
+                        <ul>
+                            <li><strong>Create:</strong> Geração automática por atraso (R$ 2,00/dia)</li>
+                            <li><strong>Read:</strong> Listagem de todas as multas</li>
+                            <li><strong>Update:</strong> Registro de pagamento</li>
+                            <li><strong>Delete:</strong> N/A (multas são pagas, não excluídas)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Deploy -->
+            <section id="deployment">
+                <h1>10. Implantação (Deploy)</h1>
+
+                <h2>10.1 Plataformas de Hospedagem Gratuita</h2>
+                <div class="deploy-grid">
+                    <div class="deploy-card">
+                        <h3>🌐 GitHub Pages</h3>
+                        <p><strong>Como usar:</strong></p>
+                        <ol>
+                            <li>Criar repositório no GitHub</li>
+                            <li>Enviar todos os arquivos</li>
+                            <li>Settings → Pages → Source: main branch</li>
+                            <li>Acessar via https://usuario.github.io/repositorio</li>
+                        </ol>
+                    </div>
+                    <div class="deploy-card">
+                        <h3>⚡ Netlify</h3>
+                        <p><strong>Como usar:</strong></p>
+                        <ol>
+                            <li>Criar conta no Netlify</li>
+                            <li>Arrastar pasta com arquivos para o dashboard</li>
+                            <li>Site publicado automaticamente</li>
+                            <li>URL personalizada disponível</li>
+                        </ol>
+                    </div>
+                    <div class="deploy-card">
+                        <h3>▲ Vercel</h3>
+                        <p><strong>Como usar:</strong></p>
+                        <ol>
+                            <li>Conectar repositório GitHub</li>
+                            <li>Configurar projeto como estático</li>
+                            <li>Deploy automático a cada push</li>
+                            <li>CDN global incluso</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <h2>10.2 Checklist de Apresentação</h2>
+                <div class="checklist">
+                    <label><input type="checkbox" checked> Sistema funcional com CRUD completo</label>
+                    <label><input type="checkbox" checked> Dashboard com estatísticas</label>
+                    <label><input type="checkbox" checked> Documentação teórica completa</label>
+                    <label><input type="checkbox" checked> Diagramas UML</label>
+                    <label><input type="checkbox" checked> Responsividade mobile</label>
+                    <label><input type="checkbox" checked> Dados de exemplo pré-carregados</label>
+                    <label><input type="checkbox" checked> Deploy em plataforma gratuita</label>
+                    <label><input type="checkbox" checked> Apresentação preparada</label>
+                </div>
+            </section>
+
+            <footer class="doc-footer">
+                <p>BiblioSys - Sistema de Biblioteca © 2026 | Projeto Acadêmico</p>
+                <a href="index.html">← Voltar ao Sistema</a>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
